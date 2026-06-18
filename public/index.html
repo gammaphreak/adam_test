@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fine Recipes — A Curated Collection</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="navbar-brand">
+      <div class="brand-text">
+        <span>Fine Recipes</span>
+        <span class="sub">A Curated Collection</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/" class="active">Browse</a></li>
+      <li id="nav-new" style="display:none"><a href="/recipe-new.html">Add Recipe</a></li>
+      <li id="nav-login"><a href="/login.html">Sign In</a></li>
+      <li id="nav-register"><a href="/register.html" class="btn-nav">Register</a></li>
+      <li id="nav-logout" style="display:none"><a href="#" id="logout-btn">Sign Out</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Established with Distinction</p>
+      <h1>A Collection of Fine Recipes</h1>
+      <div class="hero-rule"></div>
+      <p>Discover and share exceptional culinary creations, from classic British fare to inspired modern cuisine. Every recipe, a story worth telling.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="/recipe-new.html" id="hero-add-btn" class="btn btn-gold" style="display:none">Share Your Recipe</a>
+        <a href="/register.html" id="hero-reg-btn" class="btn btn-outline-cream">Join the Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="search-bar">
+    <div class="search-inner">
+      <input type="text" id="search-input" placeholder="Search recipes by name or description…" aria-label="Search recipes">
+      <button class="btn btn-primary btn-sm" onclick="doSearch()">Search</button>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Recipe Collection</h2>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div id="recipe-grid" class="recipe-grid">
+      <div class="spinner"></div>
+    </div>
+
+    <div id="pagination" class="pagination"></div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">Fine Recipes</div>
+    <p>Crafted with care &amp; distinction &bull; Inspired by the great British tradition of fine food</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

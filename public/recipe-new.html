@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share a Recipe — Fine Recipes</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="navbar-brand">
+      <div class="brand-text">
+        <span>Fine Recipes</span>
+        <span class="sub">A Curated Collection</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Browse</a></li>
+      <li><a href="/recipe-new.html" class="active">Add Recipe</a></li>
+      <li id="nav-logout"><a href="#" id="logout-btn">Sign Out</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-content">
+    <div class="page-title-section">
+      <h1>Share Your Recipe</h1>
+      <p>Contribute to our curated collection of fine recipes</p>
+      <div class="gold-rule" style="margin-left:0;margin-top:0.75rem"></div>
+    </div>
+
+    <div id="error-msg" class="form-error"></div>
+
+    <form id="recipe-form" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="title">Recipe Title <span style="color:var(--red)">*</span></label>
+        <input type="text" id="title" name="title" required placeholder="e.g. Classic Victoria Sponge">
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="3" placeholder="A brief introduction to your recipe — what makes it special?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Ingredients <span style="color:var(--red)">*</span></label>
+        <div class="ingredient-list" id="ingredient-list">
+          <div class="ingredient-row">
+            <input type="text" placeholder="e.g. 225g unsalted butter, softened">
+            <button type="button" class="btn-remove-ing" onclick="removeIngredient(this)" title="Remove">×</button>
+          </div>
+        </div>
+        <button type="button" class="btn-add-ing" onclick="addIngredient()">+ Add Ingredient</button>
+      </div>
+
+      <div class="form-group">
+        <label for="instructions">Method <span style="color:var(--red)">*</span></label>
+        <textarea id="instructions" name="instructions" rows="10" required
+          placeholder="Describe the cooking method step by step. You may number each step for clarity.&#10;&#10;1. Preheat the oven to 180°C..."></textarea>
+        <p class="form-hint">Each step on a new line works beautifully</p>
+      </div>
+
+      <div class="form-group">
+        <label>Photograph</label>
+        <div class="file-drop" id="file-drop" onclick="document.getElementById('photo').click()">
+          <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp,image/gif">
+          <div class="drop-icon">&#128247;</div>
+          <p><strong>Click to upload</strong> or drag and drop</p>
+          <p>JPEG, PNG or WebP &bull; Max 8 MB</p>
+        </div>
+        <img id="photo-preview" class="photo-preview" alt="Preview">
+      </div>
+
+      <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">
+        <button type="submit" class="btn btn-gold">Publish Recipe</button>
+        <a href="/" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <footer>
+    <div class="footer-brand">Fine Recipes</div>
+    <p>Crafted with care &amp; distinction &bull; Inspired by the great British tradition of fine food</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="/js/recipe-new.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe — Fine Recipes</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="navbar-brand">
+      <div class="brand-text">
+        <span>Fine Recipes</span>
+        <span class="sub">A Curated Collection</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Browse</a></li>
+      <li id="nav-new" style="display:none"><a href="/recipe-new.html">Add Recipe</a></li>
+      <li id="nav-login"><a href="/login.html">Sign In</a></li>
+      <li id="nav-register"><a href="/register.html" class="btn-nav">Register</a></li>
+      <li id="nav-logout" style="display:none"><a href="#" id="logout-btn">Sign Out</a></li>
+    </ul>
+  </nav>
+
+  <div id="recipe-detail-root" class="recipe-detail">
+    <div class="spinner"></div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">Fine Recipes</div>
+    <p>Crafted with care &amp; distinction &bull; Inspired by the great British tradition of fine food</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="/js/recipe-detail.js"></script>
+</body>
+</html>
